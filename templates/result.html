@@ -1,0 +1,116 @@
+<!--
+  result.html — Weather Result Page
+  ===================================
+  Displays the weather data returned by the API inside
+  a stylish card. Also has a "Search Again" button to
+  go back to the home page.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Weather result for {{ weather.city }}" />
+    <title>Weather — {{ weather.city }}, {{ weather.country }}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Our stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <!-- ============================================ -->
+    <!--  BACKGROUND ANIMATED SHAPES                  -->
+    <!-- ============================================ -->
+    <div class="bg-shapes">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- ============================================ -->
+    <!--  MAIN CONTAINER                              -->
+    <!-- ============================================ -->
+    <main class="container result-page">
+        <!-- Back Button -->
+        <a href="/" class="back-link" id="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Search Again
+        </a>
+
+        <!-- ====================================== -->
+        <!--  WEATHER CARD                          -->
+        <!-- ====================================== -->
+        <div class="weather-card glass" id="weather-card">
+            <!-- Top section: city + icon -->
+            <div class="weather-card-header">
+                <div>
+                    <h1 class="city-name" id="city-name">{{ weather.city }}</h1>
+                    <span class="country-badge" id="country-badge">{{ weather.country }}</span>
+                </div>
+                <img
+                    src="{{ weather.icon_url }}"
+                    alt="{{ weather.description }}"
+                    class="weather-main-icon"
+                    id="weather-icon"
+                />
+            </div>
+
+            <!-- Temperature -->
+            <div class="temperature-display" id="temperature-display">
+                <span class="temp-value">{{ weather.temperature }}</span>
+                <span class="temp-unit">°C</span>
+            </div>
+
+            <!-- Description -->
+            <p class="weather-description" id="weather-description">{{ weather.description }}</p>
+
+            <!-- Detail chips -->
+            <div class="weather-details">
+                <div class="detail-chip" id="detail-feels-like">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                    </svg>
+                    <div>
+                        <span class="chip-label">Feels Like</span>
+                        <span class="chip-value">{{ weather.feels_like }}°C</span>
+                    </div>
+                </div>
+
+                <div class="detail-chip" id="detail-humidity">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                    <div>
+                        <span class="chip-label">Humidity</span>
+                        <span class="chip-value">{{ weather.humidity }}%</span>
+                    </div>
+                </div>
+
+                <div class="detail-chip" id="detail-wind">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                    </svg>
+                    <div>
+                        <span class="chip-label">Wind</span>
+                        <span class="chip-value">{{ weather.wind_speed }} m/s</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+    </footer>
+
+    <!-- Our JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

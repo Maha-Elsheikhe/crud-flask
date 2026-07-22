@@ -1,0 +1,163 @@
+<!--
+  index.html — Home Page
+  =======================
+  This is the main page of the Weather App.
+  It contains:
+    - A search form where the user types a city name.
+    - An error alert area (shown when something goes wrong).
+    - A search history section loaded from the database.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Weather App — Search for real-time weather in any city around the world." />
+    <title>Weather App — Search</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Our stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <!-- ============================================ -->
+    <!--  BACKGROUND ANIMATED SHAPES                  -->
+    <!-- ============================================ -->
+    <div class="bg-shapes">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- ============================================ -->
+    <!--  MAIN CONTAINER                              -->
+    <!-- ============================================ -->
+    <main class="container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <h1>Weather App</h1>
+            </div>
+            <p class="subtitle">Get real-time weather for any city in the world</p>
+        </header>
+
+        <!-- ====================================== -->
+        <!--  SEARCH FORM                           -->
+        <!-- ====================================== -->
+        <form class="search-card glass" action="/weather" method="POST" id="search-form">
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input
+                    type="text"
+                    id="city-input"
+                    name="city"
+                    placeholder="Enter city name …"
+                    autocomplete="off"
+                    required
+                />
+                <button type="submit" id="search-btn">
+                    <span>Search</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </button>
+            </div>
+        </form>
+
+        <!-- ====================================== -->
+        <!--  ERROR MESSAGE (if any)                -->
+        <!-- ====================================== -->
+        {% if error %}
+        <div class="error-alert glass" id="error-alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <p>{{ error }}</p>
+            <button class="close-btn" onclick="this.parentElement.remove()">×</button>
+        </div>
+        {% endif %}
+
+        <!-- ====================================== -->
+        <!--  SEARCH HISTORY                        -->
+        <!-- ====================================== -->
+        <section class="history-section" id="history-section">
+            <div class="history-header">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="12 8 12 12 14 14"/>
+                        <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    Recent Searches
+                </h2>
+                {% if history %}
+                <button class="clear-btn" id="clear-history-btn" title="Clear all history">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14H6L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4h6v2"/>
+                    </svg>
+                    Clear
+                </button>
+                {% endif %}
+            </div>
+
+            {% if history %}
+            <div class="history-grid" id="history-grid">
+                {% for item in history %}
+                <div class="history-card glass" style="animation-delay: {{ loop.index0 * 0.06 }}s">
+                    <div class="history-card-top">
+                        <img
+                            src="https://openweathermap.org/img/wn/{{ item.icon }}@2x.png"
+                            alt="{{ item.description }}"
+                            class="history-icon"
+                        />
+                        <div>
+                            <h3>{{ item.city }}</h3>
+                            <span class="history-desc">{{ item.description }}</span>
+                        </div>
+                    </div>
+                    <div class="history-card-bottom">
+                        <span class="history-temp">{{ item.temperature }}°C</span>
+                        <span class="history-humidity">💧 {{ item.humidity }}%</span>
+                        <span class="history-time">{{ item.searched_at }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No searches yet. Try searching for a city above!</p>
+            {% endif %}
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener">OpenWeatherMap</a></p>
+    </footer>
+
+    <!-- Our JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
